@@ -1,0 +1,171 @@
+/* --- الإعدادات العامة --- */
+Body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+}
+
+/* 1. الخلفية والأنيميشن (النيازك) */
+.stars-container {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: url('https://www.transparenttextures.com/patterns/stardust.png');
+    animation: space-move 50s linear infinite;
+    z-index: -1;
+}
+
+@keyframes space-move {
+    from { background-position: 0 0; }
+    to { background-position: 1000px 1000px; }
+}
+
+.night {
+    position: fixed;
+    top: 0; left: 0;
+    width:100%; height: 100%;
+    transform: rotateZ(45deg);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.shooting_star {
+    position: absolute;
+    left: 50%; top: 50%;
+    height: 2px;
+    background: linear-gradient(-45deg, #5f91ff, rgba(0, 0, 255, 0));
+    border-radius: 999px;
+    filter: drop-shadow(0 0 6px #699bff);
+    animation: tail 3s ease-in-out infinite, shooting 3s ease-in-out infinite;
+}
+
+/*  النيازك */
+.shooting_star:nth-child(1) { top: 10%; left: 20%; animation-delay: 0s; }
+.shooting_star:nth-child(2) { top: 30%; left: 40%; animation-delay: 1.2s; }
+.shooting_star:nth-child(3) { top: 50%; left: 10%; animation-delay: 2.5s; }
+.shooting_star:nth-child(4) { top: 70%; left: 30%; animation-delay: 0.8s; }
+.shooting_star:nth-child(5) { top: 20%; left: 60%; animation-delay: 1.8s; }
+.shooting_star:nth-child(6) { top: 40%; left: 70%; animation-delay: 1.2s; }
+@keyframes tail { 0%, 100% { width: 0; } 30% { width: 100px; } }
+@keyframes shooting {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(1000px); }
+}
+
+/* 2. حاوية المحتوى والكارت */
+.text-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+    max-width: 600px;
+}
+
+.main-profile-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(15px);
+    border-radius: 30px;
+    padding: 25px;
+    width: 100%;
+    max-width: 330px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(0, 210, 255, 0.4);
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+}
+
+.header-section {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    direction: ltr;
+}
+
+.logo-container {
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.logo-container img { width: 100%; height: 100%; object-fit: contain; }
+
+.title-container {
+    margin-left: auto;
+    text-align: right;
+    direction: rtl;
+}
+
+.title-container h1 { margin: 0; font-size: 1.3rem; }
+.sub-title { font-size: 0.8rem; color: #87ceeb; }
+
+.bio-section {
+    margin-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.01);
+    padding-top: 12px;
+    direction: rtl;
+    text-align: justify;
+    font-size: 0.85rem;
+}
+
+/* 3. التبويبات والألوان المضافة */
+.social-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 330px;
+}
+
+.social-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background: rgba(255, 255, 254, 0.02);
+    border-radius: 20px;
+    text-decoration: none;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    color: white;
+    gap: 15px;
+    direction: ltr;
+}
+
+.social-card:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-5px) scale(1.02);
+}
+
+.social-card i { font-size: 24px; transition: 0.3s; }
+
+/*---الألوان والتوهج --- */
+.icon-globe { color: #00d2ff; filter: drop-shadow(0 0 5px #00d2ff); }
+.icon-whatsapp { color: #25d366; filter: drop-shadow(0 0 5px #25d366); }
+.icon-insta { color: #ff007f; filter: drop-shadow(0 0 5px #ff007f); }
+.icon-tiktok { color: #ffffff; filter: drop-shadow(0 0 5px #ffffff); }
+.icon-youtube { color: #ff0000; filter: drop-shadow(0 0 5px #ff0000); }
+
+/* تأثير التوهج القوي عند التحريك */
+.social-card:hover .icon-globe { filter: drop-shadow(0 0 15px #00d2ff); }
+.social-card:hover .icon-whatsapp { filter: drop-shadow(0 0 15px #25d366); }
+.social-card:hover .icon-insta { filter: drop-shadow(0 0 15px #ff007f); }
+.social-card:hover .icon-tiktok { filter: drop-shadow(0 0 15px #ffffff); }
+.social-card:hover .icon-youtube { filter: drop-shadow(0 0 15px #ff0000); }
+
+.info { display: flex; flex-direction: column; text-align: left; }
+.name { font-size: 0.95rem; font-weight: bold; }
+.user { font-size: 0.75rem; opacity: 0.8; color: #87ceeb; }
+
+@media (max-width: 480px) {
+    .main-profile-card, .social-container { max-width: 90%; }
+}
